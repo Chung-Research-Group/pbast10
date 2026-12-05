@@ -459,6 +459,10 @@ const originalSecret = properties.get("SYNC_SECRET");
 context.initializePBAST10();
 assert.equal(properties.get("SYNC_SECRET"), originalSecret, "rerunning setup must not rotate the shared secret");
 properties.set("EMAIL_PROVIDER", "mailapp");
+// Exercise the open revision period regardless of the conference calendar.
+const tomorrow = new Date();
+tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+properties.set("REVISION_DEADLINE", tomorrow.toISOString());
 
 const createResult = callAppsScript({
   action: "create",

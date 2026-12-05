@@ -83,3 +83,7 @@ No page hotlinks a third-party image. The accommodation photographs are resized 
 - Suresh Bhatia: added to Keynote using the supplied biography and `Bhatia_07-09-26.jpg`; the original JPEG is stored as `assets/speakers/suresh-bhatia.jpg`.
 - Abdel Sayari: added to Invited using the supplied biosketch and `Sayari-Photo.jpg`; the original JPEG is stored as `assets/speakers/abdel-sayari.jpg`.
 - Materials were supplied for conference publication. Biographies received light grammar and HTML-formatting edits only; numerical claims, dates, honours, and fellowships follow the supplied texts.
+
+## Organiser-supplied speaker update — 5 December 2026
+
+Dong-Yeun Koh supplied F. Handan Tezel’s biography, portrait and talk abstract for the Invited Speakers page. The portrait is cropped and resized for the speaker card. The linked PDF is the submitted abstract.
