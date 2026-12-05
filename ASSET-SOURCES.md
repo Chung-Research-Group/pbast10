@@ -86,4 +86,4 @@ No page hotlinks a third-party image. The accommodation photographs are resized 
 
 ## Organiser-supplied speaker update — 5 December 2026
 
-Dong-Yeun Koh supplied F. Handan Tezel’s biography, portrait and talk abstract for the Invited Speakers page. The portrait is cropped and resized for the speaker card. The linked PDF is the submitted abstract.
+Dong-Yeun Koh supplied F. Handan Tezel’s biography, portrait and talk abstract for the Invited Speakers page. The portrait is cropped and resized for the speaker card.
