@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conference Letters — PBAST10</title>
+<meta name="description" content="Request your PBAST10 letter of invitation and statement of expense coverage after abstract acceptance and conference registration.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<script src="js/conference-letters.js"></script>
+<link rel="canonical" href="https://pbast10.org/conference-letters">
+<link rel="icon" type="image/png" href="assets/logo/pbast10-logo.png">
+<link rel="stylesheet" href="css/style.css?v=20260831">
+<link rel="stylesheet" href="css/conference-letters.css">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="stripe"><span></span><span></span><span></span><span></span></div>
+
+<header class="site-header">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 150 224" aria-hidden="true"><g transform="translate(24,8)"><g transform="translate(56,0)"><line x1="0" y1="28" x2="0" y2="86" stroke="#003876" stroke-width="8"></line><line x1="0" y1="28" x2="0" y2="4" stroke="#e8821e" stroke-width="6"></line><rect x="-19" y="38" width="38" height="14" rx="7" fill="#ffffff" stroke="#003876" stroke-width="5"></rect><rect x="-14" y="57" width="28" height="10" rx="5" fill="#ffffff" stroke="#003876" stroke-width="5"></rect></g><g fill="none" stroke="#003876" stroke-width="7" stroke-linejoin="round"><path d="M56,86 L80,100 L80,128 L56,142 L32,128 L32,100 Z"></path><path d="M32,128 L56,142 L56,170 L32,184 L8,170 L8,142 Z"></path><path d="M80,128 L104,142 L104,170 L80,184 L56,170 L56,142 Z"></path></g><circle cx="56" cy="114" r="11" fill="#2e8b3d"></circle><circle cx="32" cy="156" r="10" fill="#5ea9f0"></circle><circle cx="80" cy="156" r="10" fill="#e8821e"></circle><path d="M-10,206 C12,196 34,214 56,204 C78,194 100,212 122,202" fill="none" stroke="#5ea9f0" stroke-width="8" stroke-linecap="round"></path></g></svg>
+    <span class="brand-text">
+      <span class="brand-name">PBAST<em>10</em></span>
+      <span class="brand-sub">Pacific Basin Conference on<br>Adsorption Science &amp; Technology</span>
+    </span>
+  </a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+  <nav class="nav" id="primary-nav" aria-label="Primary navigation">
+    <a href="index.html">Home</a>
+    <a href="speakers.html">Speakers &amp; Committee</a>
+    <a href="registration.html" class="active">Registration</a>
+    <a href="program.html">Topics &amp; Program</a>
+    <a href="venue.html">Venue</a>
+    <a href="accommodation.html">Accommodation</a>
+    <a href="special-issue.html">Special Issue</a>
+    <a href="sponsorship.html">Sponsorship</a>
+  </nav>
+</header>
+
+<main id="main-content" class="page letters-page">
+  <p class="kicker">Registration</p>
+  <h1 class="page-title">Conference Letters</h1>
+  <noscript><p class="prose">Enable JavaScript to request or download letters, or contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p></noscript>
+
+  <section id="checking" class="letter-step" aria-live="polite" hidden>
+    <p class="prose">Checking whether online requests are available…</p>
+  </section>
+
+  <section id="unavailable" class="letter-step status-box" hidden>
+    <h2 class="section-title" tabindex="-1">Request letters by email</h2>
+    <p class="prose">Online issuance is currently unavailable. After registering and paying the conference fee, email <a href="mailto:secretariat@pbast10.org?subject=PBAST10%20conference%20letters">secretariat@pbast10.org</a> to request an Official Letter of Invitation and a Statement of Expense Coverage.</p>
+    <p class="note">Include your full name, affiliation and submission ID, if available. Please do not email passport scans or numbers.</p>
+    <button id="check-again" class="btn btn-outline" type="button">Check availability again</button>
+  </section>
+
+  <section id="request" class="letter-step" hidden>
+    <p class="lead">Request an Official Letter of Invitation and a Statement of Expense Coverage as two separate PDFs.</p>
+    <div class="letter-layout">
+      <form id="letter-form" class="card pad top-navy" method="post" autocomplete="off">
+        <div class="form-field">
+          <label for="submission-id">Submission ID</label>
+          <input id="submission-id" type="text" maxlength="120" required pattern=".*\S.*" aria-describedby="submission-help" spellcheck="false" autocapitalize="off">
+          <p class="form-help" id="submission-help">Copy the full ID from your abstract acceptance email.</p>
+        </div>
+        <div class="form-field">
+          <label for="last-name">Last name (family name)</label>
+          <input id="last-name" type="text" maxlength="150" required pattern=".*\S.*" aria-describedby="name-help" spellcheck="false">
+          <p class="form-help" id="name-help">Use the spelling on your abstract submission.</p>
+        </div>
+        <button class="btn btn-primary" type="submit">Request letters</button>
+        <p class="letter-error" role="alert"></p>
+      </form>
+      <aside class="letter-help">
+        <h2>How to receive your letters</h2>
+        <p class="prose">Once the Secretariat confirms your registration payment, we’ll send a private link to the email address on your accepted abstract.</p>
+        <p class="prose">If someone else submitted your abstract or you registered without one, contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p>
+        <a href="visa.html">Visa information →</a>
+      </aside>
+    </div>
+  </section>
+
+  <section id="received" class="letter-step status-box" hidden>
+    <h2 class="section-title" tabindex="-1">Request received</h2>
+    <p class="prose">If your details match an accepted abstract, we’ll email a one-time link to the address on that submission after the Secretariat verifies payment.</p>
+    <p class="note">Payment checks may take time. The link expires 15 minutes after we send the email. If you need help, contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p>
+    <a href="conference-letters.html">Return to the request form</a>
+  </section>
+
+  <section id="redeem" class="letter-step card pad top-navy" hidden>
+    <h2 tabindex="-1">Open your letters</h2>
+    <p class="prose">This one-time link expires 15 minutes after the email is sent. Download both PDFs before closing this page.</p>
+    <button class="btn btn-primary" id="open-letters" type="button">Open letters</button>
+    <p class="letter-error" role="alert"></p>
+  </section>
+
+  <section id="downloads" class="letter-step status-box" hidden>
+    <h2 class="section-title" tabindex="-1">Download your letters</h2>
+    <p class="prose"><strong id="participant-name"></strong><br><span id="participant-affiliation"></span></p>
+    <div class="letter-files">
+      <a id="invitation" download="PBAST10-Invitation.pdf">Official Letter of Invitation <span>PDF ↓</span></a>
+      <a id="expense" download="PBAST10-Expense-Coverage.pdf">Statement of Expense Coverage <span>PDF ↓</span></a>
+    </div>
+    <p class="note">Save both files before leaving this page. For corrections, contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p>
+  </section>
+
+  <section id="expired" class="letter-step status-box status-error" hidden>
+    <h2 class="section-title" tabindex="-1">Link unavailable</h2>
+    <p class="prose">This private link is invalid, has expired, or has already been used. Request a new link to access your letters.</p>
+    <a class="btn btn-primary" href="conference-letters.html">Request a new link</a>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>
+    <span>PBAST10 — Yonsei University, Seoul, Republic of Korea</span>
+    <small>© 2026 PBAST10 Organizing Committee. All rights reserved.</small>
+  </span>
+  <span>
+    <span>Contact: <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a></span>
+    <small>Web admin: <a href="mailto:drygchung@pusan.ac.kr">drygchung@pusan.ac.kr</a><br><time datetime="2026-08-08" data-site-updated>Updated August 8, 2026</time></small>
+  </span>
+</footer>
+
+<script src="js/mobile-nav.js"></script>
+</body>
+</html>

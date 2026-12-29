@@ -22,3 +22,5 @@ jobs:
         run: node --check js/exchange-rate.js && node scripts/test_exchange_rate.mjs
       - name: Test Google Sheets sync
         run: node scripts/test_sheets_sync.mjs
+      - name: Test conference letter requests and downloads
+        run: node scripts/test_conference_letters.mjs

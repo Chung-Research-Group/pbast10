@@ -1,0 +1,27 @@
+.letters-page { max-width: 1120px; min-height: 65vh; overflow-wrap: anywhere; }
+.letters-page .lead { max-width: 800px; margin-bottom: 30px; }
+.letter-layout { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 70px); }
+.letters-page .form-field { margin-bottom: 21px; }
+.letters-page button { border: 0; }
+.letters-page button:disabled { cursor: wait; opacity: .72; }
+.letters-page .status-box, #redeem { max-width: 700px; }
+.letter-step h2 { scroll-margin-top: 155px; }
+.letter-step h2:focus { outline: none; }
+.letter-help { padding-top: 14px; }
+.letter-help h2 { margin-bottom: 14px; font-size: 22px; }
+.letter-step .prose { font-size: 16px; line-height: 1.7; }
+.letter-help > a, .letter-step.status-box > a { font-weight: 600; }
+.letter-error { margin: 16px 0 0; color: #99291c; line-height: 1.55; }
+.letter-error:empty { margin: 0; }
+.letter-files { display: grid; gap: 12px; margin: 24px 0; }
+.letter-files a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 18px; background: var(--navy); color: white; font-weight: 600; text-decoration: none; }
+.letter-files a:hover { background: #00458f; }
+.letter-files span { font-size: 14px; white-space: nowrap; }
+.letters-page .note:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .letter-layout { grid-template-columns: minmax(0, 1fr); }
+  .letter-help { padding-top: 0; }
+  .letters-page .card.pad, .letters-page .status-box { padding: 24px 20px; }
+  .letters-page .section-title { font-size: 24px; }
+  .letter-files a { padding: 14px; gap: 12px; }
+}
