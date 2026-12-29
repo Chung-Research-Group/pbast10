@@ -3,7 +3,7 @@ const WORKER = "https://pbast10-admin.drygchung.workers.dev";
 const MAX_BODY_BYTES = 2048;
 
 export const config = {
-  path: ["/api/letters/request", "/api/letters/redeem"],
+  path: ["/api/letters/request", "/api/letters/redeem", "/api/letters/status"],
   rateLimit: {
     windowLimit: 8,
     windowSize: 60,
@@ -42,6 +42,18 @@ function publicPayload(data, redeem) {
 export default async function conferenceLetters(request) {
   const url = new URL(request.url);
   if (!config.path.includes(url.pathname) || url.search) return json(404);
+  if (url.pathname === "/api/letters/status") {
+    if (request.method !== "GET") return json(405);
+    if (url.origin !== SITE) return json(200, { ready: false });
+    try {
+      const response = await fetch(WORKER + url.pathname, {
+        redirect: "error", signal: AbortSignal.timeout(5000),
+      });
+      return json(200, { ready: response.ok && (await response.json())?.ready === true });
+    } catch {
+      return json(503, { ready: false });
+    }
+  }
   if (request.method !== "POST") return json(405);
   if (url.origin !== SITE || request.headers.get("origin") !== SITE) return json(403);
   const type = request.headers.get("content-type")?.split(";")[0].trim().toLowerCase();

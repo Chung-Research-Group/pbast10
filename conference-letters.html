@@ -43,6 +43,17 @@
   <h1 class="page-title">Conference Letters</h1>
   <noscript><p class="prose">Enable JavaScript to request or download letters, or contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p></noscript>
 
+  <section id="checking" class="letter-step" aria-live="polite" hidden>
+    <p class="prose">Checking whether online requests are available…</p>
+  </section>
+
+  <section id="unavailable" class="letter-step status-box" hidden>
+    <h2 class="section-title" tabindex="-1">Request letters by email</h2>
+    <p class="prose">Online issuance is currently unavailable. After registering and paying the conference fee, email <a href="mailto:secretariat@pbast10.org?subject=PBAST10%20conference%20letters">secretariat@pbast10.org</a> to request an Official Letter of Invitation and a Statement of Expense Coverage.</p>
+    <p class="note">Include your full name, affiliation and submission ID, if available. Please do not email passport scans or numbers.</p>
+    <button id="check-again" class="btn btn-outline" type="button">Check availability again</button>
+  </section>
+
   <section id="request" class="letter-step" hidden>
     <p class="lead">Request an Official Letter of Invitation and a Statement of Expense Coverage as two separate PDFs.</p>
     <div class="letter-layout">

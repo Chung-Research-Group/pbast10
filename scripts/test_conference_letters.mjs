@@ -19,7 +19,7 @@ const privateFields = {
   email: "submitter@example.org", notes: "Private notes", payment: true, token: redeemData.token,
 };
 
-assert.deepEqual(config.path, [requestPath, redeemPath]);
+assert.deepEqual(config.path, [requestPath, redeemPath, "/api/letters/status"]);
 assert.deepEqual(config.rateLimit, { windowLimit: 8, windowSize: 60, aggregateBy: ["ip", "domain"] });
 
 const calls = [];
@@ -105,4 +105,14 @@ upstream = new Error("Private diagnostic");
 await post(requestPath, requestData, 503);
 assert.equal(calls.length, beforeFailure + 1, "Never retry a failed email request");
 
+const statusUrl = site + "/api/letters/status";
+const status = () => handle(new Request(statusUrl));
+assert.equal((await status()).status, 503);
+upstream = Response.json({ ready: true, ...privateFields });
+assert.deepEqual(await (await status()).json(), { ready: true });
+upstream = Response.json({ ready: "true" });
+assert.deepEqual(await (await status()).json(), { ready: false });
+upstream = Response.json({ ready: true }, { status: 503 });
+assert.deepEqual(await (await status()).json(), { ready: false });
+assert.equal((await handle(new Request(statusUrl, { method: "POST" }))).status, 405);
 console.log("Conference letters relay tests passed.");

@@ -38,7 +38,24 @@
       form.reset();
     }
 
-    function showEntry() {
+    async function showEntry() {
+      show('checking', false);
+      const controller = new AbortController();
+      inFlight = controller;
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      let ready = false;
+      try {
+        const response = await fetch('/api/letters/status', {
+          cache: 'no-store', credentials: 'omit', redirect: 'error', signal: controller.signal,
+        });
+        ready = response.ok && (await response.json()).ready === true;
+      } catch {
+        // The Secretariat remains available when the service cannot be reached.
+      } finally {
+        clearTimeout(timeout);
+      }
+      if (inFlight !== controller) return;
+      if (!ready) return show('unavailable', false);
       if (token === null) show('request', false);
       else if (/^[A-Za-z0-9_-]+$/.test(token)) show('redeem', false);
       else show('expired', false);
@@ -119,6 +136,7 @@
       if (token) submit('redeem', { token }, openButton);
     });
 
+    document.getElementById('check-again').addEventListener('click', showEntry);
     window.addEventListener('pagehide', clearLetters);
     window.addEventListener('pageshow', event => {
       if (event.persisted) showEntry();
