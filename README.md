@@ -9,11 +9,11 @@ Live at https://pbast10.org
 ## Structure
 
 ```
-index.html               Home (hero, welcome, dates, topics, call for abstracts, sponsors)
+index.html               Home (hero, welcome, dates, topics, abstract status, sponsors)
 speakers.html            Speakers & Committee (Plenary / Keynote / Invited / Committee tabs)
 registration.html        Fees & key dates
 data/exchange-rate.json  Locked historical rate and verified KIChE KRW fees
-abstract-submission.html Netlify abstract form with required file upload
+abstract-submission.html Closure notice and information for authors
 revise-abstract.html     Private token-based abstract review/revision form
 thank-you.html           Successful form-submission destination
 program.html             Topics & program
@@ -26,7 +26,8 @@ js/tabs.js               Tab switcher for speakers page
 js/mobile-nav.js         Accessible mobile navigation
 js/exchange-rate.js      No-op retained for old cached registration pages
 js/revision-form.js      Secure revision lookup, prefill, and file validation
-netlify/functions/       Verified form submission -> Google Sheets sync
+netlify/edge-functions/  Reject new abstract form posts from cached pages
+netlify/functions/       Revision sync, administrator relay and conference letters
 google-apps-script/      Google Sheets web-app receiver and setup guide
 scripts/check_site.py    Static link, metadata, image, and structure checks
 scripts/update_footer_date.mjs  Build-time KST footer-date stamp
@@ -47,7 +48,7 @@ Other static hosts should run `node scripts/update_footer_date.mjs` before publi
 - **Colors & fonts** — design tokens at the top of `css/style.css` (`:root`).
 - **Sponsor logos** — add confirmed logos only after permission is recorded, then update the sponsor section in `index.html`.
 - **Speaker photos** — drop images in `assets/speakers/` and update `speakers.html`.
-- **Abstract form** — fields and the PDF-only upload restriction are in `abstract-submission.html`. Netlify's total form request limit is 8 MB, so the client-side file limit is 7.5 MB. The Netlify event handler and Apps Script receiver also validate the uploaded file metadata.
+- **Abstract submissions are closed.** Keep the original submission URL for bookmarks. The private revision workflow retains its existing deadline and PDF validation.
 - **Contact email** — in the footer of every page and on `sponsorship.html`.
 - **Footer date** — keep the `data-site-updated` marker in each public footer. Netlify replaces its fallback date with the deployed commit date in `Asia/Seoul` on every build.
 - **Registration payments** — `registration.html` links to KIChE's Korean (KRW) and English (USD) payment pages. Early-bird payments close March 31, 2027; standard/on-site payments run April 1–June 3, 2027. Early-bird KRW fees were checked directly against KIChE on October 28, 2026: regular **861,000**, student **530,000**, accompanying spouse **265,000**. At the user's direction, standard KRW fees are proportional to these fixed amounts using each category's standard/early-bird USD ratio, rounded to the nearest KRW 1,000: **1,060,000**, **596,000**, and **265,000**, respectively. These standard amounts are calculated, not independently checkout-verified. Their provenance is recorded separately from the verified early-bird amounts in `data/exchange-rate.json`. Invited-speaker details are intentionally omitted from the public page; registration remains available at KIChE.
@@ -58,17 +59,10 @@ Other static hosts should run `node scripts/update_footer_date.mjs` before publi
 
 ## Netlify
 
-The publish directory is the repo root. After merging and deploying the form:
-
-1. In Netlify, open **Forms** and make sure form detection is enabled.
-2. Trigger a new production deploy so Netlify detects `abstract-submission`.
-3. Submit one small test PDF through the live form.
-4. Confirm the submission and uploaded file appear under **Forms → abstract-submission**.
-5. Under **Project configuration → Notifications → Form submission notifications**, add the organizing committee email.
-6. Keep Netlify spam filtering enabled and review submissions regularly.
+The repository root is the publish directory. The `abstract-closure` edge function returns HTTP 410 for new abstract submissions, including posts to the old success URL. Keep the existing form records and uploaded files. Run `node scripts/test_sheets_sync.mjs` to check the closure and revision path locally.
 
 ## Google Sheets workflow
 
-Verified submissions can be copied automatically to the shared `PBAST10 Abstract Submission Tracker`. Follow `google-apps-script/README.md` to deploy the receiver and add the two required Netlify environment variables. The integration uses per-event UUIDs to prevent duplicate processing if an event is retried. It also emails a private revision link, keeps the latest version in `Abstract Tracker`, and appends every version to `Revision History`.
+The Netlify form event handler forwards only revisions to the existing `PBAST10 Abstract Submission Tracker`. It ignores new submissions even if an old form triggers an event. The Apps Script receiver checks revision tokens and deadlines and retains the version history.
 
 Uploaded abstracts may contain personal information. Limit Netlify access to committee members who need it, define a retention/deletion schedule, and do not collect passports or government IDs in this form.

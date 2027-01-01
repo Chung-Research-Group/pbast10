@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abstract Submission — PBAST10</title>
-<meta name="description" content="Submit a PBAST10 oral or poster abstract securely through the conference website, including one required document upload.">
+<title>Abstract Submissions Closed — PBAST10</title>
+<meta name="description" content="PBAST10 abstract submissions are closed. Find information for authors who have already submitted an abstract.">
 <link rel="canonical" href="https://pbast10.org/abstract-submission.html">
-<meta property="og:type" content="website"><meta property="og:title" content="Abstract Submission — PBAST10"><meta property="og:description" content="Submit your PBAST10 abstract for oral or poster consideration."><meta property="og:url" content="https://pbast10.org/abstract-submission.html"><meta property="og:image" content="https://pbast10.org/assets/hero-background.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="Abstract Submissions Closed — PBAST10"><meta property="og:description" content="The PBAST10 abstract submission deadline has passed."><meta property="og:url" content="https://pbast10.org/abstract-submission.html"><meta property="og:image" content="https://pbast10.org/assets/hero-background.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logo/pbast10-logo.png">
 <link rel="stylesheet" href="css/style.css?v=20260831">
 </head>
@@ -38,22 +38,15 @@
 <main id="main-content">
 
 <div class="page">
-  <p class="kicker">Call for Abstracts</p>
-  <h1 class="page-title">Submit an Abstract</h1>
-  <p class="lead" style="max-width:760px">Submit one abstract file for oral or poster consideration by November 30, 2026, 11:59 PM KST. A confirmation email will include a private link for reviewing or revising your submission. All fields marked with an asterisk are required.</p>
+  <p class="kicker">PBAST10 · Information for authors</p>
+  <h1 class="page-title">Abstract submissions are closed</h1>
+  <p class="lead">The deadline for oral and poster abstracts has passed. We are no longer accepting new submissions.</p>
 
-  <p style="margin:0 0 24px"><a class="btn btn-outline" href="assets/documents/PBAST10_Abstract_Template_2027.docx" download>Download Abstract Template (.docx)</a></p>
-
-  <div class="panel-navy mb-40" style="max-width:860px;padding:24px 28px">
-    <h2 style="font:700 20px var(--serif);margin:0 0 10px;color:#fff">Before you submit</h2>
-    <ul>
-      <li>Prepare your abstract using the Word template, then export the completed document as PDF</li>
-      <li>Maximum abstract length: 2 A4 pages, including references</li>
-      <li>Accepted file type: PDF only</li>
-      <li>Uploaded PDF: maximum file size 7.5 MB</li>
-      <li>Only one file can be uploaded in this form</li>
-    </ul>
-  </div>
+  <section class="card pad top-gold mb-40" style="max-width:860px">
+    <h2 class="section-title">Already submitted an abstract?</h2>
+    <p class="prose">Acceptance notifications are scheduled for January 15, 2027. If you have a question about your submission, email <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a> and include the submission ID from your confirmation email.</p>
+    <a class="btn btn-primary" href="registration.html">Conference registration →</a>
+  </section>
 
   <section class="card pad top-red mb-40" style="max-width:860px">
     <h2 style="font-size:24px;margin-bottom:14px">Special Issue opportunities</h2>
@@ -61,28 +54,6 @@
     <p class="prose" style="font-size:15.5px">Conference abstract submission is separate from journal manuscript submission. Acceptance of a PBAST10 abstract or presentation does not guarantee publication; all manuscripts will undergo the journal's standard editorial screening and independent peer-review process.</p>
     <a class="btn btn-outline red" href="special-issue.html">View Special Issue Information →</a>
   </section>
-
-  <form class="submission-form" name="abstract-submission" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data">
-    <input type="hidden" name="form-name" value="abstract-submission">
-    <input type="hidden" id="submission-id" name="submission-id" value="">
-    <input type="hidden" id="netlify-name" name="name" value="">
-    <p class="honeypot"><label>Do not fill this out: <input name="bot-field" type="text" tabindex="-1" autocomplete="off"></label></p>
-    <div class="form-grid">
-      <div class="form-field"><label for="last-name">Last name *</label><input id="last-name" name="last-name" type="text" autocomplete="family-name" required></div>
-      <div class="form-field"><label for="first-name">First name *</label><input id="first-name" name="first-name" type="text" autocomplete="given-name" required></div>
-      <div class="form-field"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-      <div class="form-field"><label for="affiliation">Institution / affiliation *</label><input id="affiliation" name="affiliation" type="text" autocomplete="organization" data-institution-autocomplete required><p class="form-help">Start typing to select an institution, or enter another institution in full.</p></div>
-      <div class="form-field"><label for="country">Country or region *</label><input id="country" name="country" type="text" autocomplete="country-name" data-country-autocomplete required><p class="form-help">Start typing and select a country or region.</p></div>
-      <div class="form-field"><label for="presentation">Presentation preference *</label><select id="presentation" name="presentation-preference" required><option value="">Select one</option><option>Oral</option><option>Poster</option><option>No preference</option></select></div>
-      <div class="form-field full"><label for="topic">Primary topic *</label><select id="topic" name="primary-topic" required><option value="">Select one</option><option>Adsorption equilibria and kinetics</option><option>Gas storage and separation</option><option>Carbon capture, utilization, and storage</option><option>Water treatment and environmental adsorption</option><option>Porous materials</option><option>Diffusion and transport in confined spaces</option><option>Molecular simulation and machine learning</option><option>Thermodynamics and interfacial phenomena</option><option>Industrial applications and process development</option></select></div>
-      <div class="form-field full"><label for="title">Abstract title *</label><input id="title" name="abstract-title" type="text" required></div>
-      <div class="form-field full"><label for="abstract-file">Abstract file *</label><input id="abstract-file" name="abstract-file" type="file" accept=".pdf,application/pdf" aria-describedby="file-help" required><p class="form-help" id="file-help">PDF only; maximum 2 A4 pages, including references; maximum file size 7.5 MB.</p></div>
-      <div class="form-field full"><label class="checkbox-field"><input type="checkbox" name="consent" value="yes" required><span>I consent to the PBAST10 Organizing Committee using the submitted information and file to review and administer my abstract submission. *</span></label></div>
-      <div class="form-field full"><button class="btn btn-primary" type="submit">Submit Abstract</button></div>
-    </div>
-  </form>
-
-  <p class="note" style="max-width:860px;margin:26px 0 0"><strong>Privacy:</strong> Your submission is used only for conference abstract review and administration. Do not upload passports, identity documents, or sensitive personal records. For questions, contact <a href="mailto:secretariat@pbast10.org">secretariat@pbast10.org</a>.</p>
 </div>
 
 </main>
@@ -99,7 +70,5 @@
 </footer>
 
 <script src="js/mobile-nav.js"></script>
-<script src="js/autocomplete.js?v=20260723-1"></script>
-<script src="js/form-validation.js?v=20260717-1"></script>
 </body>
 </html>
