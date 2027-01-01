@@ -2,14 +2,10 @@
 export default {
   async formSubmitted(event) {
     const data = event.data || {};
-    // Netlify may omit its system form-name field from the verified event data.
-    // Infer the form from fields unique to the two PBAST10 workflows.
-    const formName = data["form-name"]
-      || ((data["edit-token"] || data["revision-id"]) ? "abstract-revision" : "")
-      || (data["submission-id"] ? "abstract-submission" : "");
-
-    // Ignore unrelated Netlify forms.
-    if (!["abstract-submission", "abstract-revision"].includes(formName)) return;
+    // Intake is closed, including delayed events from older deploys. Netlify
+    // sometimes omits form-name. Only the existing revision workflow remains.
+    if (data["form-name"] && data["form-name"] !== "abstract-revision") return;
+    if (!data["submission-id"] || !data["revision-id"] || !data["edit-token"]) return;
 
     const uploadedPdf = validatePdfUpload(data["abstract-file"]);
     await validatePdfSignature(uploadedPdf.url);
@@ -27,9 +23,9 @@ export default {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         secret: syncSecret,
-        action: formName === "abstract-revision" ? "revise" : "create",
-        submissionId: data["submission-id"] || "",
-        eventId: data["revision-id"] || data["submission-id"] || "",
+        action: "revise",
+        submissionId: data["submission-id"],
+        eventId: data["revision-id"],
         submittedAt: new Date().toISOString(),
         data,
       }),

@@ -66,6 +66,9 @@ for path in HTML_FILES:
     parser.feed(source)
     rel = path.name
 
+    if re.search(r'''(?:name|value)=["']abstract-submission["']|submit (?:an |your )?abstract\b|call for abstracts''', source, re.I):
+        errors.append(f"{rel}: new abstract submissions must remain closed")
+
     if parser.h1_count != 1:
         errors.append(f"{rel}: expected one h1, found {parser.h1_count}")
     if parser.title_count != 1:
@@ -123,22 +126,29 @@ for path in HTML_FILES:
 if not (ROOT / "robots.txt").exists() or not (ROOT / "sitemap.xml").exists():
     errors.append("robots.txt or sitemap.xml is missing")
 
-for form_page in ("abstract-submission.html", "revise-abstract.html"):
-    source = (ROOT / form_page).read_text(encoding="utf-8")
-    for marker in ("data-country-autocomplete", "data-institution-autocomplete", "js/autocomplete.js"):
-        if marker not in source:
-            errors.append(f"{form_page}: missing autocomplete integration ({marker})")
+revision_source = (ROOT / "revise-abstract.html").read_text(encoding="utf-8")
+for marker in ('name="abstract-revision"', "data-country-autocomplete", "data-institution-autocomplete", "js/autocomplete.js"):
+    if marker not in revision_source:
+        errors.append(f"revise-abstract.html: missing revision integration ({marker})")
 
 if not (ROOT / "js" / "autocomplete.js").exists():
     errors.append("js/autocomplete.js is missing")
 
 home_source = (ROOT / "index.html").read_text(encoding="utf-8")
-home_sections = ("Call for Abstracts", 'id="sponsors-title"', 'id="organized-by-title"')
+closed_source = (ROOT / "abstract-submission.html").read_text(encoding="utf-8")
+if "Abstract submissions are closed" not in closed_source or "<form" in closed_source.lower():
+    errors.append("abstract-submission.html: expected a closure notice without a form")
+if not re.search(r'class="hero-actions">.*?Abstract submissions are closed\.', home_source, re.S):
+    errors.append("index.html: missing abstract closure notice in the hero")
+if '<span>Abstract submission</span><b class="red">Closed</b>' not in home_source:
+    errors.append("index.html: important dates must show submissions as closed")
+
+home_sections = ('class="page abstract-cta"', 'id="sponsors-title"', 'id="organized-by-title"')
 home_positions = [home_source.find(marker) for marker in home_sections]
 if any(position < 0 for position in home_positions):
-    errors.append("index.html: missing Call for Abstracts, Sponsors, or Organized by section")
+    errors.append("index.html: missing Abstract Submissions, Sponsors, or Organized by section")
 elif home_positions != sorted(home_positions):
-    errors.append("index.html: expected section order Call for Abstracts -> Sponsors -> Organized by")
+    errors.append("index.html: expected section order Abstract Submissions -> Sponsors -> Organized by")
 
 gold_group = re.search(
     r'<div class="sponsor-partner sponsor-partner-gold">(.*?)</div>',

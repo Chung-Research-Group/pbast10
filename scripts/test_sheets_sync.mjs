@@ -12,8 +12,10 @@ globalThis.Netlify = { env: { get: (key) => env.get(key) } };
 
 let forwarded = null;
 let pdfPrefix = "%PDF-1.7\n";
+let pdfRequests = 0;
 globalThis.fetch = async (url, options) => {
   if (options?.headers?.range) {
+    pdfRequests++;
     return new Response(pdfPrefix, { status: 206 });
   }
   forwarded = { url, options, body: JSON.parse(options.body) };
@@ -41,16 +43,40 @@ const sampleData = {
   consent: "yes",
 };
 
-await netlifyHandler.formSubmitted({ data: sampleData });
-assert.equal(forwarded.url, "https://example.test/exec");
-assert.equal(forwarded.body.action, "create");
-assert.equal(forwarded.body.submissionId, "test-submission-1");
+const { default: guard, config } = await import("../netlify/edge-functions/abstract-closure.js");
+assert.equal(config.method, "POST");
+assert.equal(config.path, "/*");
+const post = (path, body) => new Request("https://example.test" + path, { method: "POST", body });
+for (const path of ["/thank-you.html", "/thank-you", "/", "/abstract-submission.html", "/thank-you.html?type=revision"]) {
+  const body = new FormData();
+  body.set("form-name", "abstract-submission");
+  body.set("abstract-file", new Blob(["%PDF-1.7"]), "test.pdf");
+  const denied = await guard(post(path, body));
+  assert.equal(denied.status, 410);
+  assert.match(await denied.text(), /Your abstract was not submitted/);
+}
+const stale = new URLSearchParams({ "form-name": "abstract-submission" });
+assert.equal((await guard(post("/", stale))).status, 410);
+assert.equal((await guard(post("/", new URLSearchParams({ "submission-id": "old" })))).status, 410);
+assert.equal(await guard(new Request("https://example.test/abstract-submission.html")), undefined);
+assert.equal(await guard(post("/api/letters/request", "{}")), undefined);
+assert.equal(await guard(post("/.netlify/functions/admin-abstract-sync", "{}")), undefined);
+assert.equal(await guard(post("/", new URLSearchParams({ "form-name": "other" }))), undefined);
+const revisionForm = new FormData();
+revisionForm.set("form-name", "abstract-revision");
+revisionForm.set("submission-id", "test-submission-1");
+revisionForm.set("edit-token", "a".repeat(64));
+revisionForm.set("revision-id", "revision-event-1");
+const revisionPost = post("/thank-you.html?type=revision", revisionForm);
+assert.equal(await guard(revisionPost), undefined);
+assert.equal((await revisionPost.formData()).get("revision-id"), "revision-event-1");
 
-forwarded = null;
+await netlifyHandler.formSubmitted({ data: sampleData });
 const sampleWithoutFormName = { ...sampleData };
 delete sampleWithoutFormName["form-name"];
 await netlifyHandler.formSubmitted({ data: sampleWithoutFormName });
-assert.equal(forwarded.body.action, "create", "a submission must be inferred when Netlify omits form-name");
+assert.equal(forwarded, null, "closed submissions must not reach the tracker");
+assert.equal(pdfRequests, 0, "closed submissions must not download the PDF");
 
 const revisionData = {
   ...sampleData,
@@ -63,7 +89,11 @@ const revisionData = {
     url: "https://example.test/revised.pdf",
   }]),
 };
+await netlifyHandler.formSubmitted({ data: { ...revisionData, "form-name": "abstract-submission" } });
+assert.equal(forwarded, null, "revision fields must not reopen a closed form");
 await netlifyHandler.formSubmitted({ data: revisionData });
+assert.equal(forwarded.url, "https://example.test/exec");
+assert.equal(forwarded.body.submissionId, "test-submission-1");
 assert.equal(forwarded.body.action, "revise");
 assert.equal(forwarded.body.eventId, "revision-event-1");
 
@@ -79,14 +109,14 @@ assert.equal(forwarded, null, "unrelated forms must not be forwarded");
 
 await assert.rejects(
   netlifyHandler.formSubmitted({
-    data: { ...sampleData, "abstract-file": [{ filename: "malware.docm", size: 1024, url: "https://example.test/malware.docm" }] },
+    data: { ...revisionData, "abstract-file": [{ filename: "malware.docm", size: 1024, url: "https://example.test/malware.docm" }] },
   }),
   /Only PDF/,
   "non-PDF uploads must be rejected before forwarding",
 );
 pdfPrefix = "not a PDF";
 await assert.rejects(
-  netlifyHandler.formSubmitted({ data: sampleData }),
+  netlifyHandler.formSubmitted({ data: revisionData }),
   /valid PDF header/,
   "files with a PDF extension but no PDF signature must be rejected",
 );
